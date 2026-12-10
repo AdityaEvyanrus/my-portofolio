@@ -1,0 +1,67 @@
+@import "./styles/theme.css";
+
+/* ── LAYOUT UTILITIES ── */
+.ag-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-left: clamp(20px, 4vw, 60px);
+  padding-right: clamp(20px, 4vw, 60px);
+}
+
+.ag-section {
+  position: relative;
+  padding-top: clamp(80px, 12vh, 160px);
+  padding-bottom: clamp(80px, 12vh, 160px);
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── SCROLLBAR CUSTOMIZATION ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(237, 87, 36, 0.4);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fg);
+}
+
+/* ── FORM & INPUT STYLES (FOR GENERATOR) ── */
+.ag-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  padding: 12px 16px;
+  border-radius: 0;
+  outline: none;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.ag-input:focus {
+  border-color: var(--fg);
+  background: rgba(237, 87, 36, 0.04);
+}
+
+.ag-label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+
+/* ── SELECTION ── */
+::selection {
+  background: var(--fg);
+  color: #ffffff;
+}

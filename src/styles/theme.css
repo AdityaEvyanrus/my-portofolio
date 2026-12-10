@@ -1,0 +1,342 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  --bg: #0a0a0a;
+  --fg: #ED5724;
+  --fg-dim: rgba(237, 87, 36, 0.5);
+  --fg-faint: rgba(237, 87, 36, 0.08);
+  --text: #f0ece4;
+  --text-dim: rgba(240, 236, 228, 0.45);
+  --border: rgba(240, 236, 228, 0.08);
+  --border-strong: rgba(240, 236, 228, 0.16);
+  --mono: 'Space Mono', 'Courier New', monospace;
+  --sans: 'JetBrains Mono', 'Space Mono', monospace;
+}
+
+/* ── BASE RESETS & STYLING ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+/* ── SUBTLE NOISE GRAIN OVERLAY ── */
+.ag-noise-overlay {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='4' seed='5'/%3E%3C/filter%3E%3Crect width='200' height='200' fill='%23000' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ── CURSORS & CHARACTERS ── */
+.ag-page, .ag-page a, .ag-page button {
+  cursor: crosshair;
+}
+
+.ag-char {
+  display: inline-block !important;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.4s ease;
+}
+
+/* ── BUTTONS ── */
+.ag-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 14px 30px;
+  border-radius: 0;
+  border: none;
+  outline: none;
+  cursor: crosshair;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.ag-btn--primary {
+  background: var(--fg);
+  color: #ffffff;
+  border: 1px solid var(--fg);
+}
+
+.ag-btn--primary:hover {
+  background: transparent;
+  color: var(--fg);
+  box-shadow: 0 0 20px rgba(237, 87, 36, 0.25);
+}
+
+.ag-btn--ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.ag-btn--ghost:hover {
+  border-color: var(--fg);
+  color: var(--fg);
+  background: rgba(237, 87, 36, 0.05);
+}
+
+/* ── SECTION HEADINGS ── */
+.ag-section-head {
+  margin-bottom: clamp(40px, 6vw, 80px);
+  text-align: left;
+}
+
+.ag-section-head__row {
+  font-family: var(--sans);
+  font-size: clamp(2.4rem, 7vw, 5.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  overflow: hidden;
+}
+
+.ag-section-head__row--outline {
+  -webkit-text-stroke: 1.5px var(--text);
+  color: transparent;
+  opacity: 0.9;
+}
+
+.ag-section-head__row--accent {
+  color: var(--fg);
+}
+
+/* ── CORNER ACCENT BRACKETS ── */
+.ag-corner {
+  position: absolute;
+  font-family: var(--mono);
+  font-size: 1.2rem;
+  line-height: 1;
+  color: var(--fg);
+  opacity: 0.45;
+  user-select: none;
+  pointer-events: none;
+}
+.ag-corner--tl { top: 20px; left: clamp(20px, 4vw, 40px); }
+.ag-corner--tr { top: 20px; right: clamp(20px, 4vw, 40px); }
+.ag-corner--bl { bottom: 20px; left: clamp(20px, 4vw, 40px); }
+.ag-corner--br { bottom: 20px; right: clamp(20px, 4vw, 40px); }
+
+/* ── ROTATING GEOMETRIC DECORATIONS ── */
+.ag-spin {
+  animation: agSpin 24s linear infinite;
+  transform-origin: center;
+}
+
+.ag-spin-reverse {
+  animation: agSpinReverse 32s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes agSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes agSpinReverse {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+/* ── PULSING GRID LINES & LASER SCANLINES ── */
+.hero-bg__pulses, .footer-bg__grid {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 clamp(20px, 5vw, 60px);
+  pointer-events: none;
+}
+
+.hero-bg__pulse-track, .footer-bg__line {
+  position: relative;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.05) 30%, rgba(255, 255, 255, 0.05) 70%, transparent);
+  overflow: hidden;
+}
+
+.hero-bg__pulse, .footer-bg__pulse {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 60px;
+  border-radius: 1px;
+  filter: blur(1px);
+  background: rgba(237, 87, 36, 0.6);
+  opacity: 0;
+  animation: trackPulse 5s ease-in-out infinite;
+}
+
+.hero-bg__pulse-track:nth-child(1) .hero-bg__pulse { animation-delay: 0.5s; }
+.hero-bg__pulse-track:nth-child(2) .hero-bg__pulse { animation-delay: 2.2s; }
+.hero-bg__pulse-track:nth-child(3) .hero-bg__pulse { animation-delay: 1.1s; }
+.hero-bg__pulse-track:nth-child(4) .hero-bg__pulse { animation-delay: 3.4s; }
+.hero-bg__pulse-track:nth-child(5) .hero-bg__pulse { animation-delay: 1.8s; }
+
+.footer-bg__line:nth-child(1) .footer-bg__pulse { animation-delay: 0s; }
+.footer-bg__line:nth-child(2) .footer-bg__pulse { animation-delay: 1.4s; }
+.footer-bg__line:nth-child(3) .footer-bg__pulse { animation-delay: 0.7s; }
+.footer-bg__line:nth-child(4) .footer-bg__pulse { animation-delay: 2.1s; }
+.footer-bg__line:nth-child(5) .footer-bg__pulse { animation-delay: 2.8s; }
+
+@keyframes trackPulse {
+  0% { top: -15%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 110%; opacity: 0; }
+}
+
+/* Scan line */
+.hero-bg__scan, .footer-bg__scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(237, 87, 36, 0.12), transparent);
+  opacity: 0;
+  pointer-events: none;
+  animation: scanLaser 9s linear infinite;
+}
+
+@keyframes scanLaser {
+  0% { top: 0%; opacity: 0; }
+  5% { opacity: 0.6; }
+  95% { opacity: 0.6; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* Floating particles */
+.bg-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(237, 87, 36, 0.35);
+  pointer-events: none;
+  animation: particleFloat 8s linear infinite;
+}
+
+@keyframes particleFloat {
+  0% { transform: translateX(0) scale(1); opacity: 0; }
+  10% { opacity: 0.8; }
+  50% { transform: translateX(-15px) scale(1.1); opacity: 0.4; }
+  90% { opacity: 0.1; }
+  100% { transform: translateX(10px) scale(0.7); top: 110%; opacity: 0; }
+}
+
+/* Radial Glow Orbs */
+.hero-bg__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 20%, rgba(237, 87, 36, 0.12) 0%, transparent 60%);
+  animation: glowBreathe 7s ease-in-out infinite;
+}
+
+@keyframes glowBreathe {
+  0%, 100% { opacity: 0.9; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.05); }
+}
+
+/* ── MARQUEE TICKER ── */
+.ag-ticker {
+  overflow: hidden;
+  white-space: nowrap;
+  display: flex;
+  background: rgba(10, 10, 10, 0.85);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 0;
+  user-select: none;
+}
+
+.ag-ticker-track {
+  display: inline-flex;
+  gap: 30px;
+  animation: tickerLoop 28s linear infinite;
+}
+
+.ag-ticker-track span {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.ag-ticker-track span b {
+  color: var(--fg);
+  font-weight: 900;
+}
+
+@keyframes tickerLoop {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+/* ── RESPONSIVE NAVBAR UTILITIES ── */
+.ag-desktop-nav {
+  display: flex !important;
+  align-items: center;
+  gap: clamp(14px, 1.8vw, 28px);
+}
+
+.ag-menu-toggle,
+.ag-mobile-toggle {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .ag-desktop-nav {
+    display: none !important;
+  }
+}
+
+/* ── REDUCED MOTION SAFEGUARDS ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
